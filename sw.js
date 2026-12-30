@@ -1,5 +1,5 @@
-const APP='atelier-v2',BIG='atelier-engine-v1';
-const F=['./','index.html','photo.js','seg-worker.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const APP='domain-v3',BIG='atelier-engine-v1';
+const F=['./','index.html','photo.js','app.js','views.js','seg-worker.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==APP&&x!==BIG).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 const keep=async(name,r,n)=>{if(n.ok)await(await caches.open(name)).put(r,n.clone());return n};
