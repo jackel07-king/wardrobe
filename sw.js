@@ -1,5 +1,9 @@
-const C='atelier-v1',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
- if(u.origin===location.origin)e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(n=>{const cp=n.clone();caches.open(C).then(c=>c.put(r,cp));return n})).catch(()=>caches.match('index.html')))});
+const APP='atelier-v2',BIG='atelier-engine-v1';
+const F=['./','index.html','photo.js','seg-worker.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))));self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==APP&&x!==BIG).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+const keep=async(name,r,n)=>{if(n.ok)await(await caches.open(name)).put(r,n.clone());return n};
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
+ // cut-out engine: large, download once. App files: newest when online, cached copy offline.
+ if(/\/(silueta\.part\w+|ort[-.][^/]*)$/.test(u.pathname))e.respondWith(caches.match(r).then(m=>m||fetch(r).then(n=>keep(BIG,r,n))));
+ else e.respondWith(fetch(r).then(n=>keep(APP,r,n)).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))))});

@@ -15,3 +15,13 @@ Notes
   and outfits are rule-based.
 - Share target only works on Android Chrome once the app is installed. It needs HTTPS hosting.
 - Store product photos still can't be pulled automatically: save the image and upload it.
+
+Updating an existing install (GitHub Pages)
+- Upload every file in this folder to the top level of the SAME repository (Add file > Upload files),
+  replacing the old ones, then Commit. No subfolders are needed.
+- Saved items live in the browser for your site's address; a new address starts empty.
+- Open the app once while online and add a photo, so the cut-out engine is saved for offline use.
+
+Third-party parts
+- silueta.part*: U^2-Net based model (Apache-2.0), distributed by the rembg project.
+- ort*: ONNX Runtime Web 1.20.1 (MIT), Microsoft.
