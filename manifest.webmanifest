@@ -1,11 +1,11 @@
 {
- "name": "Infinite Domain",
- "short_name": "Infinite Domain",
+ "name": "Atelier \u2013 AI Wardrobe Stylist",
+ "short_name": "Atelier",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#eef0ee",
- "theme_color": "#3b2a58",
+ "background_color": "#FAF8F4",
+ "theme_color": "#2B2B2B",
  "icons": [
   {
    "src": "icon-192.png",

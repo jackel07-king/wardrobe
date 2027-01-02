@@ -25,3 +25,5 @@ Updating an existing install (GitHub Pages)
 Third-party parts
 - silueta.part*: U^2-Net based model (Apache-2.0), distributed by the rembg project.
 - ort*: ONNX Runtime Web 1.20.1 (MIT), Microsoft.
+
+See SETUP.md for product sources, feedback and the admin page.
